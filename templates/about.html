@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}About — HeartHealth{% endblock %}
+{% block content %}
+<section class="page-intro section-wrap">
+  <p class="eyebrow">About</p>
+  <h1>About <span>HeartHealth.</span></h1>
+  <p>An educational heart health assessment using a saved KNN classifier.</p>
+</section>
+<section class="section-wrap about-layout">
+  <article class="about-main-card">
+    <p class="card-kicker">PURPOSE</p>
+    <h2>An educational assessment.</h2>
+    <p>This project shows how clinical indicators can be passed to a trained model. It is not a clinical tool.</p>
+  </article>
+  <article class="about-plain-card">
+    <p class="eyebrow">MODEL</p>
+    <h2>K-Nearest Neighbors.</h2>
+    <p>KNN compares a new set of measurements with similar examples from its training data, then predicts a class.</p>
+  </article>
+</section>
+<section class="limits-section">
+  <div class="section-wrap limits-layout">
+    <div><p class="eyebrow">Limitations</p><h2>Use with clinical guidance.</h2><p>This model cannot diagnose or replace professional care.</p></div>
+    <ul class="limits-list">
+      <li><span class="limit-index">01</span><span>Results may not apply to every person or setting.</span></li>
+      <li><span class="limit-index">02</span><span>A clinician should interpret your symptoms and results.</span></li>
+      <li><span class="limit-index">03</span><span>Do not delay urgent medical care to use this tool.</span></li>
+    </ul>
+  </div>
+</section>
+<section class="section-wrap technology-section">
+  <div class="section-heading"><p class="eyebrow">Technology</p><h2>Technology stack</h2></div>
+  <div class="tech-list" aria-label="Technology stack">
+    <span>Python</span><span>Flask</span><span>Pandas</span><span>Scikit-learn</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+  </div>
+</section>
+{% endblock %}

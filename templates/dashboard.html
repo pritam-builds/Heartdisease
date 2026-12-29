@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — HeartHealth{% endblock %}
+{% block content %}
+<section class="page-intro section-wrap dashboard-intro">
+  <div><p class="eyebrow">Dashboard</p><h1>Assessment <span>activity.</span></h1></div>
+  <a class="button button-primary" href="{{ url_for('assessment') }}">New Assessment</a>
+</section>
+<section class="section-wrap">
+  <div class="session-banner"><p>Only results and timestamps are stored in this tab. Health measurements are not retained.</p></div>
+  <div class="metric-grid">
+    <article class="metric-card"><div class="metric-label">Total assessments</div><strong id="total-count">0</strong></article>
+    <article class="metric-card"><div class="metric-label">Positive results</div><strong id="positive-count">0</strong></article>
+    <article class="metric-card"><div class="metric-label">Negative results</div><strong id="negative-count">0</strong></article>
+    <article class="metric-card metric-note"><div class="metric-label">Model</div><strong>KNN</strong></article>
+  </div>
+  <div class="dashboard-grid">
+    <section class="dashboard-card chart-card">
+      <div class="panel-heading"><h2>Prediction distribution</h2></div>
+      <div class="chart-area"><canvas id="prediction-chart" aria-label="Chart of positive and negative model predictions"></canvas><p id="chart-empty" class="chart-empty">No results yet.</p></div>
+      <div class="chart-legend"><span><span class="legend-dot positive"></span> Positive</span><span><span class="legend-dot negative"></span> Negative</span></div>
+    </section>
+    <section class="dashboard-card history-card">
+      <div class="panel-heading"><h2>Recent assessments</h2><span class="history-count" id="history-count">0 records</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Completed</th><th scope="col">Model output</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <div id="history-empty" class="table-empty"><p>No assessments yet.</p><a class="text-link" href="{{ url_for('assessment') }}">Start an assessment</a></div>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+{% endblock %}

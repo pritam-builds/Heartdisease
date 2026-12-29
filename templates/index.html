@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}HeartHealth — A clearer view of heart health{% endblock %}
+{% block content %}
+<section class="home-hero section-wrap">
+  <div class="hero-copy reveal">
+    <p class="eyebrow">Heart health assessment</p>
+    <h1>A Better Understanding of Your <span>Heart Health.</span></h1>
+    <p class="hero-description">A machine-learning estimate based on common clinical indicators. Use it as a starting point for a conversation with your clinician.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('assessment') }}">Start Assessment</a>
+      <a class="text-link" href="{{ url_for('about') }}">Learn how it works</a>
+    </div>
+  </div>
+  <figure class="hero-visual reveal" aria-labelledby="knn-figure-title">
+    <div class="visual-topline">K-NEAREST NEIGHBORS</div>
+    <div class="plot-heading">
+      <h2 id="knn-figure-title">Nearest examples</h2>
+    </div>
+    <div class="knn-plot">
+      <svg viewBox="0 0 500 245" role="presentation" aria-hidden="true">
+        <path class="plot-grid" d="M55 28H478M55 74H478M55 120H478M55 166H478M55 212H478M55 28V212M160 28V212M265 28V212M370 28V212M478 28V212"></path>
+        <path class="plot-axis" d="M55 212H478M55 28V212"></path>
+        <path class="neighbor-line" d="M278 112L245 89M278 112L314 137M278 112L246 153"></path>
+        <circle class="sample sample-positive" cx="128" cy="85" r="7"></circle>
+        <circle class="sample sample-positive" cx="184" cy="137" r="7"></circle>
+        <circle class="sample sample-positive" cx="245" cy="89" r="7"></circle>
+        <circle class="sample sample-positive" cx="246" cy="153" r="7"></circle>
+        <circle class="sample sample-negative" cx="352" cy="74" r="7"></circle>
+        <circle class="sample sample-negative" cx="395" cy="114" r="7"></circle>
+        <circle class="sample sample-negative" cx="314" cy="137" r="7"></circle>
+        <circle class="sample sample-negative" cx="430" cy="173" r="7"></circle>
+        <circle class="input-halo" cx="278" cy="112" r="14"></circle>
+        <circle class="input-point" cx="278" cy="112" r="5"></circle>
+      </svg>
+    </div>
+    <div class="plot-legend">
+      <span><span class="legend-swatch sample-positive"></span>Positive</span>
+      <span><span class="legend-swatch sample-negative"></span>Negative</span>
+      <span><span class="legend-swatch input-swatch"></span>Your input</span>
+    </div>
+    <figcaption class="visual-caption">Illustrative model view</figcaption>
+  </figure>
+</section>
+
+<section class="section-wrap section-block" id="how-it-works">
+  <div class="section-heading reveal">
+    <p class="eyebrow">How it works</p>
+    <h2>A simple three-step assessment.</h2>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card reveal">
+      <p class="card-kicker">01 / INPUT</p>
+      <h3>Enter a few health details</h3>
+      <p>Enter the measurements requested in the form.</p>
+    </article>
+    <article class="feature-card reveal">
+      <p class="card-kicker">02 / COMPARE</p>
+      <h3>Get a model estimate</h3>
+      <p>The saved KNN model compares your inputs with similar training examples.</p>
+    </article>
+    <article class="feature-card reveal">
+      <p class="card-kicker">03 / REVIEW</p>
+      <h3>Use it as a conversation starter</h3>
+      <p>Discuss health concerns and next steps with a qualified clinician.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section-wrap model-section">
+  <div class="model-copy reveal">
+    <p class="eyebrow">The model</p>
+    <h2>K-Nearest Neighbors.</h2>
+    <p>The classifier compares your clinical indicators with similar examples from its training data and returns a class.</p>
+    <a class="text-link" href="{{ url_for('about') }}">Explore the model and its limits</a>
+  </div>
+  <div class="model-spec reveal">
+    <div><span>ALGORITHM</span><strong>KNN classifier</strong></div>
+    <div><span>OUTPUT</span><strong>Positive or negative</strong></div>
+    <div><span>USE</span><strong>Educational only</strong></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Contact — HeartHealth{% endblock %}
+{% block content %}
+<section class="page-intro section-wrap">
+  <p class="eyebrow">Contact</p>
+  <h1>Feedback</h1>
+  <p>This form checks fields only. Messages are not sent.</p>
+</section>
+<section class="section-wrap contact-layout">
+  <form class="contact-form" id="feedback-form" novalidate>
+    <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="100" required><small class="field-error" id="name-error"></small></label>
+    <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required><small class="field-error" id="email-error"></small></label>
+    <label class="field"><span>Message</span><textarea name="message" rows="5" minlength="10" maxlength="2000" required></textarea><small class="field-error" id="message-error"></small></label>
+    <button class="button button-primary" type="submit">Check fields</button>
+    <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='contact.js') }}" defer></script>{% endblock %}
